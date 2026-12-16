@@ -90,7 +90,7 @@ export function Gallery() {
           onMouseLeave={() => setIsPaused(false)}
         >
           {/* Slideshow stage */}
-          <div className="relative aspect-[16/10] md:aspect-[16/9] overflow-hidden rounded-sm bg-[#161616] shadow-2xl">
+          <div className="relative h-[65vh] md:h-[80vh] max-h-[1280px] overflow-hidden rounded-sm bg-white shadow-2xl">
             <AnimatePresence initial={false} custom={direction} mode="popLayout">
               <motion.div
                 key={index}
@@ -104,7 +104,7 @@ export function Gallery() {
                 <img
                   src={images[index]}
                   alt={`Marzam Project ${index + 1}`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </motion.div>
             </AnimatePresence>
@@ -147,7 +147,7 @@ export function Gallery() {
                 <img
                   src={src}
                   alt=""
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   loading="lazy"
                 />
               </button>
