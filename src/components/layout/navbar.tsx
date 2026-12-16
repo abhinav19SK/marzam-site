@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const LOGO_URL =
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/logo-removebg-preview-1014133.png/:/rs=h:240,cg:true,m/qt=q:100/ll';
+  '/images/logo.png';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
