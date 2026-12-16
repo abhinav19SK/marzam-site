@@ -9,18 +9,21 @@ const services = [
     description:
       'Provides aluminum doors, windows, structural glazing, aluminum composite cladding, aluminum curtain walls, and aluminum windows that meet your design specifications for both residential and commercial buildings.',
     icon: Building2,
+    image: '/facade%20services.jpg',
   },
   {
     title: 'Carpentry Services',
     description:
       'Offers a wide range of interior design solutions for residential and commercial buildings, including carved doors, flush doors, wall cabinets, fitted furniture, wall paneling, timber ceilings, composite wood decking, parquet flooring, and more.',
     icon: Hammer,
+    image: '/carpentary%20services.jpg',
   },
   {
     title: 'Consultation Services',
     description:
       'Offers turn-key design solutions as well as execution for your requirements for the interiors and façade, along with specifications and work inspections.',
     icon: ClipboardCheck,
+    image: '/consultation%20services.jpg',
   },
 ];
 
@@ -59,6 +62,9 @@ export function Services() {
             >
               <Card className="h-full bg-white border border-primary/10 rounded-sm shadow-sm hover:shadow-2xl transition-all duration-500 group overflow-hidden relative">
                 <div className="absolute top-0 left-0 w-full h-[3px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+                <div className="w-full aspect-[4/3] bg-white">
+                  <img src={service.image} alt={service.title} className="w-full h-full object-contain" loading="lazy" />
+                </div>
                 <CardHeader className="pt-14 pb-8 px-10 text-center">
                   <div className="mx-auto w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8 group-hover:bg-primary transition-colors duration-300">
                     <service.icon
