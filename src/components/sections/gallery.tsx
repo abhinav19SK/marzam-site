@@ -2,28 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const fallbackImages = [
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.11%20AM%20(1).jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.12%20AM%20(1).jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.14%20AM.jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.07%20AM.jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.12%20AM.jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.15%20AM.jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.10%20AM.jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.11%20AM.jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.13%20AM.jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/WhatsApp%20Image%202024-11-06%20at%2010.55.10%20AM%20(1).jpeg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7645.JPG',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7559.JPG',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7534.JPG',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7591.JPG',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7623.JPG',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7571%20(1).jpg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7616-9956bfc.JPG',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7525.JPG',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7542%20(1).jpg',
-  'https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7527%20(1).jpg',
-];
+const fallbackImages = Object.keys(import.meta.glob('/public/gallery*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}')).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(path => encodeURI(path.replace(/^\/public/, '')));
 
 export function Gallery() {
   const [index, setIndex] = useState(0);
@@ -52,12 +31,12 @@ export function Gallery() {
   const next = useCallback(() => {
     setDirection(1);
     setIndex((prev) => (prev + 1) % images.length);
-  }, []);
+  }, [images.length]);
 
   const prev = useCallback(() => {
     setDirection(-1);
     setIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  }, []);
+  }, [images.length]);
 
   const goTo = (i: number) => {
     setDirection(i > index ? 1 : -1);
