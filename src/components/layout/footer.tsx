@@ -23,7 +23,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div className="lg:col-span-2">
             <img
-              src="https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/logo-removebg-preview-1014133.png/:/rs=h:120,cg:true,m/qt=q:100/ll"
+              src="/images/logo.png"
               alt="Marzam Projects"
               className="h-16 w-auto mb-6 brightness-0 invert opacity-80"
             />
