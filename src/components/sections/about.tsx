@@ -16,7 +16,7 @@ export function About() {
           >
             <div className="aspect-[3/4] overflow-hidden rounded-sm relative">
               <img 
-                src="https://img1.wsimg.com/isteam/ip/7eb2f9ac-7cff-4af4-929b-870d4fea362a/IMG_7607.JPG" 
+                src="/images/about.jpg" 
                 alt="Marzam Projects Craftsmanship" 
                 className="object-cover w-full h-full"
               />
